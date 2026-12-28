@@ -1,4 +1,4 @@
-﻿# OCI Auto-Retry 🚀
+# OCI Auto-Retry 🚀
 
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Automated-blue?logo=github-actions&logoColor=white)](https://github.com/features/actions)
 [![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud-Always%20Free-F80000?logo=oracle&logoColor=white)](https://www.oracle.com/cloud/free/)
