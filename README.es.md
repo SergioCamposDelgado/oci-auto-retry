@@ -9,6 +9,8 @@
 
 **OCI Auto-Retry** es un sistema automatizado de reintentos continuos basado en **GitHub Actions** y **Oracle Cloud Infrastructure (OCI) Resource Manager**. Permite conseguir instancias gratuitas de alta demanda **Always Free Ampere A1 (ARM)** cuando haya capacidad disponible en tu región, te avisa al instante por **Telegram** en cuanto se cree la máquina virtual y **se auto-desactiva** para no seguir consumiendo ejecuciones.
 
+> Esta automatización consiguió el servidor ARM64 gratuito donde actualmente se aloja mi portfolio y mis servicios: **[sergiocampos.dpdns.org](https://sergiocampos.dpdns.org)**.
+
 ---
 
 ## 📌 Tabla de Contenidos
@@ -73,6 +75,9 @@ flowchart TD
     Notify --> Disable[Desactivar flujo con 'gh workflow disable retry.yml']
     Disable --> Done([¡Instancia lista y automatización finalizada!])
 ```
+
+**Flujo de ejecución (resumen en texto):**
+`Disparador (Cron externo / repository_dispatch / Manual)` → `GitHub Actions instala OCI CLI y carga secretos` → `Ejecuta oci resource-manager job create-apply-job` → Si no hay capacidad: `registra el intento y sale limpio con código 0` · Si se crea la VM: `envía alerta por Telegram` → `se desactiva con gh workflow disable retry.yml`.
 
 ---
 
