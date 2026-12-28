@@ -1,4 +1,4 @@
-# OCI Auto-Retry 🚀
+﻿# OCI Auto-Retry 🚀
 
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Automated-blue?logo=github-actions&logoColor=white)](https://github.com/features/actions)
 [![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud-Always%20Free-F80000?logo=oracle&logoColor=white)](https://www.oracle.com/cloud/free/)
@@ -8,6 +8,8 @@
 [🇬🇧 English](README.md) | [🇪🇸 Español](README.es.md)
 
 **OCI Auto-Retry** is an automated, serverless provisioning retry system built on **GitHub Actions** and **Oracle Cloud Infrastructure (OCI) Resource Manager**. It continuously attempts to provision high-demand **Always Free Ampere A1 (ARM)** compute instances whenever capacity becomes available, sends an instant notification to your **Telegram** upon success, and **automatically disables itself** to prevent redundant executions.
+
+> This automation provisioned the Always Free ARM64 server that currently hosts my portfolio and live services: **[sergiocampos.dpdns.org](https://sergiocampos.dpdns.org)**.
 
 ---
 
@@ -73,6 +75,9 @@ flowchart TD
     Notify --> Disable[Disable Workflow via 'gh workflow disable retry.yml']
     Disable --> Done([Instance Running & Done!])
 ```
+
+**Execution flow (text summary):**
+`Trigger (External Cron / repository_dispatch / Manual)` → `GitHub Actions installs OCI CLI & loads secrets` → `Runs oci resource-manager job create-apply-job` → If out of capacity: `logs miss cleanly and exits 0` · If provisioned: `sends Telegram alert` → `disables workflow via gh workflow disable retry.yml`.
 
 ---
 
